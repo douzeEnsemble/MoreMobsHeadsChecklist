@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path';
 
 // Fichiers publiés sur GitHub Pages.
-export const SITE_FILES = ['index.html', 'style.css', 'js', 'data', 'img'];
+export const SITE_FILES = ['index.html', 'style.css', 'js', 'data', 'img', 'fonts'];
 
 // Le pied de page porte VERSION_PLACEHOLDER, remplacé à la construction par le dernier tag v* (VER-09).
 export const PAGE = 'index.html';
