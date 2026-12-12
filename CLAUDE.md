@@ -39,7 +39,7 @@ Une modification du datapack (taux, condition, variante, mob) se répercute dans
 ## Accessibilité
 
 Cible WCAG 2.2 AA (A11Y-01 à 10). Choix à connaître, avec leur raison :
-- Même tiroir « Accessibilité » que les autres projets de l'organisation : texte plus grand, contraste élevé, animations réduites (trois attributs booléens sur `<html>`, lus par `style.css`) + thème Auto / Clair / Sombre. Boîte de dialogue = `<dialog>` natif (focus piégé, Échap, retour du focus au déclencheur : gérés par le navigateur).
+- Un seul bouton en haut à droite ouvre « Apparence et accessibilité », comme dans les autres projets de l'organisation : texte plus grand, contraste élevé, animations réduites (trois attributs booléens sur `<html>`, lus par `style.css`) + thème Auto / Clair / Sombre. Boîte de dialogue = `<dialog>` natif (focus piégé, Échap, retour du focus au déclencheur : gérés par le navigateur).
 - Le tableau est un vrai `<table>` : en-têtes de tri = `<button>` dans un `<th aria-sort>`, nom du mob = `<th scope="row">` qui contient le `<label>` de la case (la case se retrouve par rôle et nom : « Allay Head »).
 - La région du tableau défile en horizontal (tableau de données : exception du critère 1.4.10), jamais la page ; elle est focalisable (`tabindex="0"`) et nommée. Les `.sr-only` sont **contenus** par `.wrap { position: relative }` : sans cela, leur position absolue élargit la page (piège constaté).
 - Les lignes ne se masquent qu'à un changement de filtre ou de vue, **pas** quand on coche une case : la ligne cochée garde le focus au lieu de disparaître sous les doigts en vue « Manquantes ».

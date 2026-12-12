@@ -285,37 +285,33 @@ describe('tri', () => {
 });
 
 describe('thème', () => {
-  it('le bouton fait tourner Auto, Clair, Sombre', async () => {
+  const radio = (value) => $('prefs-dialog').querySelector(`[value="${value}"]`);
+
+  it('chaque choix s’applique tout de suite et s’enregistre', async () => {
     await start();
-    const button = $('theme');
-    expect(button.getAttribute('aria-label')).toBe('Thème : Auto');
-    expect(button.dataset.theme).toBe('system');
+    expect(radio('system').checked).toBe(true);
     expect(doc.documentElement.hasAttribute('data-theme')).toBe(false);
-    click(button);
-    expect(button.getAttribute('aria-label')).toBe('Thème : Clair');
-    expect(button.dataset.theme).toBe('light');
-    expect(doc.documentElement.getAttribute('data-theme')).toBe('light');
-    expect(storage.data['mmh-theme']).toBe('light');
-    click(button);
-    expect(button.getAttribute('aria-label')).toBe('Thème : Sombre');
-    expect(doc.documentElement.getAttribute('data-theme')).toBe('dark');
-    click(button);
-    expect(button.getAttribute('aria-label')).toBe('Thème : Auto');
+    for (const value of ['light', 'dark']) {
+      click(radio(value));
+      expect(doc.documentElement.getAttribute('data-theme')).toBe(value);
+      expect(storage.data['mmh-theme']).toBe(value);
+    }
+    click(radio('system'));
     expect(doc.documentElement.hasAttribute('data-theme')).toBe(false);
     expect(storage.data['mmh-theme']).toBe('system');
   });
 
   it('retrouve le thème enregistré', async () => {
     await start({ stored: { 'mmh-theme': 'dark' } });
-    expect($('theme').getAttribute('aria-label')).toBe('Thème : Sombre');
+    expect(radio('dark').checked).toBe(true);
     expect(doc.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });
 
-describe('accessibilité', () => {
+describe('réglages', () => {
   const boxes = () =>
     Object.fromEntries(
-      [...$('a11y-dialog').querySelectorAll('[data-pref]')].map((input) => [
+      [...$('prefs-dialog').querySelectorAll('[data-pref]')].map((input) => [
         input.dataset.pref,
         input.checked,
       ]),
@@ -323,19 +319,19 @@ describe('accessibilité', () => {
 
   it('le bouton ouvre la boîte de dialogue', async () => {
     await start();
-    click($('a11y'));
+    click($('prefs'));
     expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalledTimes(1);
-    expect($('a11y-dialog').hasAttribute('open')).toBe(true);
+    expect($('prefs-dialog').hasAttribute('open')).toBe(true);
   });
 
   it('un clic sur le fond ferme la boîte, un clic dedans non', async () => {
     await start();
-    click($('a11y'));
-    click($('a11y-dialog').querySelector('h2'));
+    click($('prefs'));
+    click($('prefs-dialog').querySelector('h2'));
     expect(HTMLDialogElement.prototype.close).not.toHaveBeenCalled();
-    click($('a11y-dialog'));
+    click($('prefs-dialog'));
     expect(HTMLDialogElement.prototype.close).toHaveBeenCalledTimes(1);
-    expect($('a11y-dialog').hasAttribute('open')).toBe(false);
+    expect($('prefs-dialog').hasAttribute('open')).toBe(false);
   });
 
   it('tout est désactivé par défaut', async () => {
@@ -350,7 +346,7 @@ describe('accessibilité', () => {
 
   it('chaque case applique son réglage tout de suite et l’enregistre', async () => {
     await start();
-    const input = (key) => $('a11y-dialog').querySelector(`[data-pref="${key}"]`);
+    const input = (key) => $('prefs-dialog').querySelector(`[data-pref="${key}"]`);
     input('largeText').checked = true;
     fire(input('largeText'), 'change');
     expect(doc.documentElement.hasAttribute('data-large-text')).toBe(true);
