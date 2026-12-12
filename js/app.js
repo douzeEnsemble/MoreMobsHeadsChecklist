@@ -5,12 +5,10 @@ import {
   A11Y_KEYS,
   applyA11y,
   applyTheme,
-  nextTheme,
   readA11y,
   readTheme,
   saveA11y,
   saveTheme,
-  themeLabel,
 } from './preferences.js';
 import { nextAscending, sortEntries } from './sort.js';
 import { readState, writeState } from './store.js';
@@ -132,28 +130,24 @@ export async function init(doc, { fetchFn, storage }) {
 }
 
 // Thème (Auto / Clair / Sombre) et réglages d'accessibilité (texte plus grand, contraste
-// élevé, animations réduites), mémorisés par appareil ; la boîte de dialogue est le
+// élevé, animations réduites), mémorisés par appareil, réunis dans une seule boîte : le
 // <dialog> natif de la page (focus piégé, Échap, retour du focus gérés par le navigateur).
 function initPreferences(doc, root, storage) {
   const $ = (id) => doc.getElementById(id);
 
-  let theme = readTheme(storage);
-  const themeButton = $('theme');
-  const showTheme = () => {
-    applyTheme(root, theme);
-    themeButton.setAttribute('aria-label', `Thème : ${themeLabel(theme)}`);
-    themeButton.dataset.theme = theme;
-  };
-  showTheme();
-  themeButton.addEventListener('click', () => {
-    theme = nextTheme(theme);
-    saveTheme(storage, theme);
-    showTheme();
-  });
+  const theme = readTheme(storage);
+  applyTheme(root, theme);
 
   const pref = readA11y(storage);
   applyA11y(root, pref);
-  const dialog = $('a11y-dialog');
+  const dialog = $('prefs-dialog');
+  for (const radio of dialog.querySelectorAll('[name="theme"]')) {
+    radio.checked = radio.value === theme;
+    radio.addEventListener('change', () => {
+      saveTheme(storage, radio.value);
+      applyTheme(root, radio.value);
+    });
+  }
   for (const key of A11Y_KEYS) {
     const box = dialog.querySelector(`[data-pref="${key}"]`);
     box.checked = pref[key];
@@ -163,7 +157,7 @@ function initPreferences(doc, root, storage) {
       applyA11y(root, pref);
     });
   }
-  $('a11y').addEventListener('click', () => dialog.showModal());
+  $('prefs').addEventListener('click', () => dialog.showModal());
   // Un clic sur le fond (hors de la boîte) ferme le dialogue, comme Échap.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

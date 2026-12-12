@@ -13,7 +13,7 @@ describe('main', () => {
       expect(document.querySelectorAll('#rows tr')).toHaveLength(5),
     );
     expect(fetchSpy).toHaveBeenCalledWith('data/heads.json');
-    document.getElementById('theme').click();
+    document.querySelector('[value="light"]').click();
     expect(localStorage.getItem('mmh-theme')).toBe('light');
   });
 });
