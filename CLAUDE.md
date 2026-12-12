@@ -2,6 +2,10 @@
 
 Checklist des têtes obtenables avec le datapack Minecraft « More Mob Heads » (Vanilla Tweaks) : un tableau triable et filtrable (mob, tête, condition, taux sans Looting / Looting III, lieu, accouplement, case « obtenue »). Site statique servi par GitHub Pages : `index.html`, `style.css`, modules ES dans `js/`, données dans `data/heads.json`, aperçus dans `img/`. Le datapack lui-même **n'est pas dans ce dépôt** (il vit à côté, hors Git) : seules ses données utiles à la checklist le sont.
 
+## Design
+
+L'apparence suit la famille douzeEnsemble, dont la référence est le `DESIGN.md` du dépôt `Website` : neutres communs, un seul accent (ardoise, `--accent` / `--primary`), titres en Bricolage Grotesque auto-hébergée (`fonts/`), cartes à filet supérieur, boutons pilule (rempli pour la seule action principale), préférences en bas à droite, monogramme « dE » (`img/monogramme.svg`). Une couleur se déclare une seule fois avec `light-dark()`.
+
 ## Commandes
 
 - `npm run lint` : ESLint (`lint:js`), Stylelint (`lint:css`), html-validate (`lint:html`), dependency-cruiser (`lint:arch`).
