@@ -13,7 +13,7 @@ import {
 
 function fakeRepo() {
   const root = mkdtempSync(join(tmpdir(), 'site-'));
-  for (const dir of ['js', 'data', 'img', 'tests']) mkdirSync(join(root, dir));
+  for (const dir of ['js', 'data', 'img', 'fonts', 'tests']) mkdirSync(join(root, dir));
   mkdirSync(join(root, 'img', 'heads'));
   writeFileSync(join(root, 'index.html'), `accueil ${VERSION_PLACEHOLDER}`);
   writeFileSync(join(root, 'style.css'), 'css');
@@ -27,7 +27,7 @@ function fakeRepo() {
 
 describe('SITE_FILES', () => {
   it('liste les fichiers publiés', () => {
-    expect(SITE_FILES).toEqual(['index.html', 'style.css', 'js', 'data', 'img']);
+    expect(SITE_FILES).toEqual(['index.html', 'style.css', 'js', 'data', 'img', 'fonts']);
     expect(PAGE).toBe('index.html');
   });
 });
